@@ -1,0 +1,16 @@
+name = "Rota2SumRank5"
+version = "0.1.0"
+packagesDir = "p"
+defaultTargets = ["Rota2SumRank5", "Solution"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "v4.36.0"
+
+[[lean_lib]]
+name = "Rota2SumRank5"
+
+[[lean_lib]]
+name = "Solution"
+roots = ["Solution"]
