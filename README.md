@@ -4,6 +4,18 @@
 
 Rota's basis problem asks for an arrangement of bases as rows so that every column is also a basis. For a two-sum, the choices on the two sides must agree at the common element. The development starts with [the gluing construction](Rota2SumRank5/Matroid2SumCore.lean) and then treats [small ranks](Rota2SumRank5/Rank2And3PinnedBands.lean) and [the rank-four and rank-five arguments](Rota2SumRank5/Rank4PinnedAndRank5.lean).
 
+<!-- mathematical-illustration -->
+## Can you read a square of spanning trees both ways?
+
+Join two squares along an edge and erase that edge. The six remaining edges form a cycle. Remove any one and you get a **spanning tree**, which connects all six vertices without a cycle. Write five such trees as rows of a square array. Can you reorder each row so that every column also gives a spanning tree?
+
+Rota’s basis conjecture asks this for $n$ bases of any rank-$n$ matroid, with spanning trees playing the role of bases here. The paper shows how to coordinate the two sides of a **two-sum** by reserving a position for the shared element. Lean proves the result for two factors of rank at most three each, including these squares. The extension to rank-four factors depends on separate certificate checks, and the rank-five reduction for matroids whose simplification fails three-connectivity also assumes a decomposition theorem.
+
+![Two squares lose their shared edge. Five rows of edge labels rotate, then each column lights up the five edges of a spanning tree on the six-cycle.](docs/intuition/motion.gif)
+
+The particular rotations work for these five trees, while the general gluing proof must coordinate arbitrary input bases. [Reproduce the animation](docs/intuition/make_motion.py)
+<!-- /mathematical-illustration -->
+
 ## What the proof covers
 
 **The finite exclusion and decomposition steps include hypotheses.** `Rank4LratBundle` asks for five unsatisfiability facts. The present files supply the P1, P2 and P3 certificates. Insertion144 and Cyclic3 are separate inputs. The rank-five reduction also uses `OxleyThm831Finite`. These data are not inferred by the axiom audit.
